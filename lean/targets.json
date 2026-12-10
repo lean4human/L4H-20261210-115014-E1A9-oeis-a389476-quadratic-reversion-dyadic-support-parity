@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-115014-E1A9-oeis-a389476-quadratic-reversion-dyadic-support-parity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the formal power series over $\\mathbb{Z}$ determined by\n$$A\\!\\left(x-\\frac{A(x)^2}{(1-A(x))^2}\\right)=x.$$\nShow that for every integer $n\\ge 1$, the coefficient $a(n)$ is odd if and only if there is an integer $m\\ge 0$ such that\n$$n=3\\cdot 2^m-2 \\quad\\text{or}\\quad n=4\\cdot 2^m-2.$$\nThese two families together form the sequence OEIS A027383.",
+          "title": "Hanna’s dyadic parity conjecture for OEIS A389476",
+          "value": "The conjecture describes the entire generating series modulo two by giving the degrees of its nonzero terms in two explicit families."
+        },
+        "zh": {
+          "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 是由等式\n$$A\\!\\left(x-\\frac{A(x)^2}{(1-A(x))^2}\\right)=x$$\n确定的整系数形式幂级数。证明对每个整数 $n\\ge 1$，系数 $a(n)$ 为奇数当且仅当存在整数 $m\\ge 0$，使得\n$$n=3\\cdot 2^m-2 \\quad\\text{或}\\quad n=4\\cdot 2^m-2.$$\n这两族下标合起来恰为 OEIS A027383 的所有项。",
+          "title": "Hanna 关于 OEIS A389476 奇数项下标的猜想",
+          "value": "该猜想用两族显式下标刻画了生成函数模二后的所有非零项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "A389476, COMMENTS, the sentence beginning “Conjecture: a(n) is odd iff n is a term of A027383”. OFFSET (first component) and FORMULA (1) fix the indexing and generating equation.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited in the OEIS entry. The cited TrureTuring formalization proves the full equivalence for all positive indices and identifies the integer series by its generating equation.",
+        "revision": "1d57365839b95697f056473071cd807d44ff6835",
+        "sha256": "c3b459ab2d0debb8e816d4d6849ef86f1efeeea7429e8c8347e988dd9a645a55"
+      },
+      "state": "preparing",
+      "target_digest": "a74591601ebeda2d0648c64f92bbd2a7b32366cf7f2eaaa8aab77038c5d7c967"
+    }
+  }
 }
