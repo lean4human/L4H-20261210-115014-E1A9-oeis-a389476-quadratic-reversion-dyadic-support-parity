@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the formal power series over $\\mathbb{Z}$ determined by\n$$A\\!\\left(x-\\frac{A(x)^2}{(1-A(x))^2}\\right)=x.$$",
+      "id": "generating-series",
+      "lean_fragment": "  ∀ (A : PowerSeries ℤ),\n    constantCoeff A = 0 →\n    A.subst (X - (A * invOfUnit (1 - A) 1) ^ 2) = X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The series has $A(0)=0$, so $1-A(x)$ is invertible in $\\mathbb{Z}[[x]]$ and the argument of the outer $A$ has zero constant term. The equation forces $a(1)=1$. The sequence starts at index $1$.",
+      "id": "composition-and-normalization",
+      "lean_fragment": "    constantCoeff A = 0 →\n    A.subst (X - (A * invOfUnit (1 - A) 1) ^ 2) = X →\n    ∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Show that for every integer $n\\ge 1$, the coefficient $a(n)$ is odd if and only if there is an integer $m\\ge 0$ such that\n$$n=3\\cdot 2^m-2 \\quad\\text{or}\\quad n=4\\cdot 2^m-2.$$\nThese two families together form the sequence OEIS A027383.",
+      "id": "positive-index-parity",
+      "lean_fragment": "    ∀ n : ℕ, 1 ≤ n →\n      (Odd (coeff n A) ↔ ∃ m : ℕ, n + 2 = 3 * 2 ^ m ∨ n + 2 = 4 * 2 ^ m)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1d57365839b95697f056473071cd807d44ff6835",
+  "reading": {
+    "en": {
+      "contribution": "The full parity equivalence gives two explicit dyadic families of degrees, covering every positive index of the ordinary generating series.",
+      "credit": "The conjecture appears in COMMENTS of the OEIS A389476 entry credited to Paul D. Hanna. TrureTuring supplies the separately cited full formal proof.",
+      "motivation": "The OEIS question asks which coefficients of the quadratic reversion generating series survive reduction modulo two.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 1}a(n)x^n$ be the formal power series over $\\mathbb{Z}$ determined by\n$$A\\!\\left(x-\\frac{A(x)^2}{(1-A(x))^2}\\right)=x.$$\nShow that for every integer $n\\ge 1$, the coefficient $a(n)$ is odd if and only if there is an integer $m\\ge 0$ such that\n$$n=3\\cdot 2^m-2 \\quad\\text{or}\\quad n=4\\cdot 2^m-2.$$\nThese two families together form the sequence OEIS A027383.",
+      "title": "Hanna’s dyadic parity conjecture for OEIS A389476"
+    },
+    "zh": {
+      "contribution": "完整的奇性等价关系覆盖所有正整数下标，以两族二的幂给出模二非零项的次数。",
+      "credit": "猜想见 Paul D. Hanna 署名的 OEIS A389476 条目 COMMENTS。所引 TrureTuring 固定声明给出完整形式化证明。",
+      "motivation": "原题询问二次反演定义的整系数形式幂级数在模二之后，哪些次数上的系数仍为非零。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 1}a(n)x^n$ 是由等式\n$$A\\!\\left(x-\\frac{A(x)^2}{(1-A(x))^2}\\right)=x$$\n确定的整系数形式幂级数。证明对每个整数 $n\\ge 1$，系数 $a(n)$ 为奇数当且仅当存在整数 $m\\ge 0$，使得\n$$n=3\\cdot 2^m-2 \\quad\\text{或}\\quad n=4\\cdot 2^m-2.$$\n这两族下标合起来恰为 OEIS A027383 的所有项。",
+      "title": "Hanna 关于 OEIS A389476 奇数项下标的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-115014-E1A9-oeis-a389476-quadratic-reversion-dyadic-support-parity",
+  "review_scope": {
+    "boundary_cases": "The starting index is 1, the sum forces the constant coefficient to vanish, and m=0 yields indices 1 and 2. Both products always exceed the amount subtracted.",
+    "correspondence": {
+      "conclusion": "For every positive n, coeff n A is odd if and only if n plus two equals 3·2^m or 4·2^m for some natural m.",
+      "correspondence": "Lean subst gives the specified order of composition, invOfUnit denotes the needed inverse, and the shifted equalities describe precisely the two disjuncts of A027383.",
+      "definitions": "In the original and frozen manuscripts A is an integer ordinary formal power series, a(n) is its coefficient and the inner series subtracts the square of the quotient by 1−A.",
+      "hypotheses": "A has zero constant coefficient and solves the exact displayed equation. Invertibility, valid composition, and a(1)=1 follow as described in the frozen manuscript.",
+      "reviewer": "site-review-3dARRHyjFsDDLz_AdnRlYNnFS6Tu0Nfwog8oAHU7F8M",
+      "scope": "This review covers the entire positive-index parity equivalence and the exact source equation. The other numbered formulas and the examples state supporting identities and related data.",
+      "source_statement": "OEIS A389476 COMMENTS gives one oddness biconditional. OFFSET and FORMULA (1) determine the positive index domain and the generating equation."
+    },
+    "dependencies": "The frozen proposition uses Mathlib formal power series. The separate fixed TrureTuring citation supplies generating_unique and hanna_conjecture for the full proposed proof.",
+    "domains": "A ranges over PowerSeries ℤ, n ranges over positive naturals and m ranges over all naturals. The documented canonical witness and uniqueness recover the single source generating series.",
+    "nonvacuity": "The fixed generating_equation theorem verifies the two hypotheses for the integer generatingSeries. The index n=1 belongs to the quantified domain.",
+    "preparer": "site-publication-1d57365839b95697f056473071cd807d44ff6835",
+    "reviewer": "site-review-3dARRHyjFsDDLz_AdnRlYNnFS6Tu0Nfwog8oAHU7F8M",
+    "source_sha256": "c3b459ab2d0debb8e816d4d6849ef86f1efeeea7429e8c8347e988dd9a645a55",
+    "target_digest": "a74591601ebeda2d0648c64f92bbd2a7b32366cf7f2eaaa8aab77038c5d7c967"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A389476, COMMENTS, the sentence beginning “Conjecture: a(n) is odd iff n is a term of A027383”. OFFSET (first component) and FORMULA (1) fix the indexing and generating equation.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited in the OEIS entry. The cited TrureTuring formalization proves the full equivalence for all positive indices and identifies the integer series by its generating equation.",
+    "revision": "1d57365839b95697f056473071cd807d44ff6835",
+    "sha256": "c3b459ab2d0debb8e816d4d6849ef86f1efeeea7429e8c8347e988dd9a645a55"
+  },
+  "source_digest": "c3b459ab2d0debb8e816d4d6849ef86f1efeeea7429e8c8347e988dd9a645a55",
+  "sources": {
+    "README.md": {
+      "sha256": "c3b459ab2d0debb8e816d4d6849ef86f1efeeea7429e8c8347e988dd9a645a55"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen PowerSeries\n\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ),\n    constantCoeff A = 0 →\n    A.subst (X - (A * invOfUnit (1 - A) 1) ^ 2) = X →\n    ∀ n : ℕ, 1 ≤ n →\n      (Odd (coeff n A) ↔ ∃ m : ℕ, n + 2 = 3 * 2 ^ m ∨ n + 2 = 4 * 2 ^ m)\n",
+    "state": "preparing",
+    "target_digest": "a74591601ebeda2d0648c64f92bbd2a7b32366cf7f2eaaa8aab77038c5d7c967"
+  },
+  "target_id": "proposition"
+}
