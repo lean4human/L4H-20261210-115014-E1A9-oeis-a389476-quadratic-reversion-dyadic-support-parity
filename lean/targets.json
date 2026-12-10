@@ -24,6 +24,30 @@
           "value": "该猜想用两族显式下标刻画了生成函数模二后的所有非零项。"
         }
       },
+      "review": {
+        "boundary_cases": "The starting index is 1, the sum forces the constant coefficient to vanish, and m=0 yields indices 1 and 2. Both products always exceed the amount subtracted.",
+        "correspondence": {
+          "conclusion": "For every positive n, coeff n A is odd if and only if n plus two equals 3·2^m or 4·2^m for some natural m.",
+          "correspondence": "Lean subst gives the specified order of composition, invOfUnit denotes the needed inverse, and the shifted equalities describe precisely the two disjuncts of A027383.",
+          "definitions": "In the original and frozen manuscripts A is an integer ordinary formal power series, a(n) is its coefficient and the inner series subtracts the square of the quotient by 1−A.",
+          "hypotheses": "A has zero constant coefficient and solves the exact displayed equation. Invertibility, valid composition, and a(1)=1 follow as described in the frozen manuscript.",
+          "reviewer": "site-review-3dARRHyjFsDDLz_AdnRlYNnFS6Tu0Nfwog8oAHU7F8M",
+          "scope": "This review covers the entire positive-index parity equivalence and the exact source equation. The other numbered formulas and the examples state supporting identities and related data.",
+          "source_statement": "OEIS A389476 COMMENTS gives one oddness biconditional. OFFSET and FORMULA (1) determine the positive index domain and the generating equation."
+        },
+        "dependencies": "The frozen proposition uses Mathlib formal power series. The separate fixed TrureTuring citation supplies generating_unique and hanna_conjecture for the full proposed proof.",
+        "domains": "A ranges over PowerSeries ℤ, n ranges over positive naturals and m ranges over all naturals. The documented canonical witness and uniqueness recover the single source generating series.",
+        "evidence": {
+          "audit_sha256": "ea6160f2e054b0d04f55f4ccf90a93c98ecb63306f59d46f31a20c05e6afd100",
+          "owner_pull_request": 1,
+          "proposal_sha256": "5ace70145201a9f1651945d1a602db047b080a48bba5c86ed88eb411295ec22d"
+        },
+        "nonvacuity": "The fixed generating_equation theorem verifies the two hypotheses for the integer generatingSeries. The index n=1 belongs to the quantified domain.",
+        "preparer": "site-publication-1d57365839b95697f056473071cd807d44ff6835",
+        "reviewer": "site-review-3dARRHyjFsDDLz_AdnRlYNnFS6Tu0Nfwog8oAHU7F8M",
+        "source_sha256": "c3b459ab2d0debb8e816d4d6849ef86f1efeeea7429e8c8347e988dd9a645a55",
+        "target_digest": "a74591601ebeda2d0648c64f92bbd2a7b32366cf7f2eaaa8aab77038c5d7c967"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "1d57365839b95697f056473071cd807d44ff6835",
         "sha256": "c3b459ab2d0debb8e816d4d6849ef86f1efeeea7429e8c8347e988dd9a645a55"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a74591601ebeda2d0648c64f92bbd2a7b32366cf7f2eaaa8aab77038c5d7c967"
     }
   }

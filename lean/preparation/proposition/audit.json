@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The zeroth coefficient is zero. The squared quotient has no constant or linear term, so the inner series has zero constant coefficient and coefficient of x equal to one.",
+      "clause": "generating-series",
+      "conclusion": "A.subst applies A as the outer series to X minus the square of A times the inverse of 1−A. This is exactly the left side of FORMULA (1), with right side X.",
+      "definitions": "OEIS FORMULA defines a(n) as the coefficient of x^n in the ordinary formal power series A. Lean takes A : PowerSeries ℤ and uses coeff n A.",
+      "dependencies": "The correspondence uses ordinary formal substitution and an inverse of a unit. The fixed declarations generating_equation and generating_unique supply existence and uniqueness respectively.",
+      "hypotheses": "The sum over n ≥ 1 imposes constant coefficient zero. With this hypothesis invOfUnit (1 - A) 1 is the inverse of 1−A in the integer formal power-series ring.",
+      "nonvacuity": "The fixed declaration generating_equation supplies a zero-constant integer series with the displayed equation. Its innerSeries is defined by the exact expression in Target.lean.",
+      "quantifiers": "The frozen Lean target considers every integer formal power series satisfying the stated conditions. The source refers to the unique series among them, as generating_unique confirms.",
+      "scope_and_credit": "Hanna is credited for the OEIS entry and its defining equation. The fixed TrureTuring declarations establish the existence and uniqueness used in this encoding.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero index is used only for the constant coefficient and is outside the parity assertion. The first index is included, with a(1)=1 as in the OEIS example.",
+      "clause": "composition-and-normalization",
+      "conclusion": "The inner series has constant coefficient zero and linear coefficient one. Comparing the linear coefficient under substitution gives a(1)=1, which is already forced.",
+      "definitions": "The ring ℤ[[x]] is PowerSeries ℤ, X is the formal indeterminate and a(1) is coeff 1 A. The inner series is X minus the squared quotient.",
+      "dependencies": "The unit-inverse identification uses constantCoeff A = 0. The linear-term normalization follows from FORMULA (1) or from generating_unique together with generating_equation.",
+      "hypotheses": "The zero constant term is explicit and makes 1−A a unit. The linear coefficient claim is a consequence of the equation and the starting index comes from OFFSET and the sum.",
+      "nonvacuity": "The canonical integer generatingSeries satisfies both hypotheses and has linear coefficient one by generating_equation, so the normalization is realized.",
+      "quantifiers": "These properties apply to every A in the frozen target with constantCoeff A = 0 and the displayed equation. The parity statement then uses every natural n satisfying 1 ≤ n.",
+      "scope_and_credit": "OFFSET and FORMULA (1) are the OEIS source coordinates. The frozen explanatory paragraph spells out their formal consequences for substitution and indexing.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the two formulas give n=1 and n=2, whose coefficients the entry lists as 1 and 1. The right-hand products are at least 3 and 4, so subtraction by 2 is valid at every m.",
+      "clause": "positive-index-parity",
+      "conclusion": "The iff asserts both directions. Adding two to A027383 values makes the equalities n+2=3·2^m or n+2=4·2^m equivalent to the subtracted forms for every natural m.",
+      "definitions": "Odd (coeff n A) tests the integer coefficient for oddness. The disjunction enumerates the even and odd A027383 index classes 2m and 2m+1 given in COMMENTS.",
+      "dependencies": "The mapping uses the explicit two branches of A027383 in the OEIS comment. The fixed proof identifies A by generating_unique and applies hanna_conjecture for each admissible n.",
+      "hypotheses": "The same zero-constant integer series and the same generating equation apply for all indices. The only additional guard is the source start index 1 ≤ n.",
+      "nonvacuity": "The generating_equation witness supplies a series and the first index belongs to the quantified domain. Both families have an admissible witness already at m=0.",
+      "quantifiers": "The index n runs over all positive integers, encoded as a natural with 1 ≤ n. The witness m runs over all nonnegative integers, encoded as a natural, inside the biconditional.",
+      "scope_and_credit": "COMMENTS states one full parity equivalence for the A389476 series credited to Hanna. The fixed TrureTuring theorem proves that equivalence at every positive index.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5ace70145201a9f1651945d1a602db047b080a48bba5c86ed88eb411295ec22d",
+  "repository": "lean4human/L4H-20261210-115014-E1A9-oeis-a389476-quadratic-reversion-dyadic-support-parity",
+  "reviewer_operation": "site-review-3dARRHyjFsDDLz_AdnRlYNnFS6Tu0Nfwog8oAHU7F8M",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete OEIS A389476 conjecture is its single COMMENTS sentence at line 200. The two A027383 index classes describe one support in that biconditional. OFFSET at line 184 and FORMULA (1) at lines 241–243 fix the series and index domain. The frozen English manuscript and both decoded languages preserve the equation, zero constant coefficient, all positive indices, both directions and the nonnegative witness. The remaining OEIS formulae, examples, code and cross-references give identities or related sequences. The fixed generating_equation and generating_unique declarations identify the same series over the integers.",
+  "source_digest": "c3b459ab2d0debb8e816d4d6849ef86f1efeeea7429e8c8347e988dd9a645a55",
+  "target_id": "proposition"
+}
